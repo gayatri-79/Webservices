@@ -1,22 +1,24 @@
 from flask import Flask, jsonify
+
 app = Flask(__name__)
 
-#Student information
+
 students = [
-	{"id": 1, "name": "Ravi", "branch": "CSE"},
-	{"id": 2, "name": "Sita", "branch": "ESE"},
-	{"id": 3, "name": "Kiran", "branch": "IT"}
+    {"id": 1, "name": "ravi", "branch": "cse"},
+    {"id": 2, "name": "sita", "branch": "ECE"},
+    {"id": 3, "name": "kiran", "branch": "IT"}
 ]
 
-#Web service
-@app.route('/students', methods=['GET'])
+@app.route('/student', methods=['GET'])
 def get_students():
-	return jsonify(students)
+    return jsonify(students)
+
 @app.route('/')
 def home():
-	return "WELCOME TO STUDENT WEB SERVICE"
-if__name__=='__main__':
-	app.run(host='0.0.0.0', port=5000)
+    return "Welcome to student web service"
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000, debug=True)
 
 
 
